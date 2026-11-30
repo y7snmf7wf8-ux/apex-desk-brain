@@ -1,14 +1,40 @@
 name: pulse
 on:
   schedule:
-    # Seeds only. GitHub drops most of these. Whichever starts holds the session
-    # and chains itself before the close so the buy window is actually watched.
-    - cron: "11 9 * * 1-5"
-    - cron: "17 12 * * 1-5"
-    - cron: "29 14 * * 1-5"
-    - cron: "41 16 * * 1-5"
-    - cron: "7 19 * * 1-5"
-    - cron: "47 1 * * 2-6"
+    # Dense seeds. GitHub drops most scheduled runs on quiet repos.
+    # Whichever one starts holds the session and self-chains via .continue
+    # so the buy window is actually watched.
+    # Times are UTC. EST = UTC-5.
+    # Pre-market + decision window (roughly 4:00–10:30 ET)
+    - cron: "7 9 * * 1-5"      # ~4:07 AM ET
+    - cron: "23 9 * * 1-5"     # ~4:23 AM ET
+    - cron: "41 9 * * 1-5"     # ~4:41 AM ET
+    - cron: "11 10 * * 1-5"    # ~5:11 AM ET
+    - cron: "29 10 * * 1-5"    # ~5:29 AM ET
+    - cron: "47 10 * * 1-5"    # ~5:47 AM ET
+    - cron: "13 11 * * 1-5"    # ~6:13 AM ET
+    - cron: "31 11 * * 1-5"    # ~6:31 AM ET
+    - cron: "49 11 * * 1-5"    # ~6:49 AM ET
+    - cron: "17 12 * * 1-5"    # ~7:17 AM ET
+    - cron: "37 12 * * 1-5"    # ~7:37 AM ET
+    - cron: "7 13 * * 1-5"     # ~8:07 AM ET
+    - cron: "29 13 * * 1-5"    # ~8:29 AM ET
+    - cron: "51 13 * * 1-5"    # ~8:51 AM ET
+    - cron: "14 14 * * 1-5"    # ~9:14 AM ET
+    - cron: "29 14 * * 1-5"    # ~9:29 AM ET
+    - cron: "47 14 * * 1-5"    # ~9:47 AM ET
+    # Midday keep-alive
+    - cron: "11 15 * * 1-5"    # ~10:11 AM ET
+    - cron: "41 16 * * 1-5"    # ~11:41 AM ET
+    - cron: "17 17 * * 1-5"    # ~12:17 PM ET
+    - cron: "7 18 * * 1-5"     # ~1:07 PM ET
+    - cron: "37 18 * * 1-5"    # ~1:37 PM ET
+    - cron: "7 19 * * 1-5"     # ~2:07 PM ET
+    - cron: "41 19 * * 1-5"    # ~2:41 PM ET
+    - cron: "17 20 * * 1-5"    # ~3:17 PM ET
+    # Overnight / next-session seed
+    - cron: "47 1 * * 2-6"     # ~8:47 PM ET (prev day)
+    - cron: "23 3 * * 2-6"     # ~10:23 PM ET
   workflow_dispatch:
 permissions:
   contents: write
